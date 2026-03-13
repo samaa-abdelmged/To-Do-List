@@ -1,118 +1,272 @@
+@charset "UTF-8";
+:root {
+  --primary: #6c4cff;
+  --primary-hover: #5a3be0;
+  --danger: #ff4d4d;
+  --danger-hover: #e04343;
+  --bg: #ffffff;
+  --bg-alt: #f3f4f6;
+  --text: #333;
+}
+
+body.dark {
+  --bg: #1e1e2f;
+  --bg-alt: #2b2b3c;
+  --text: #f1f1f1;
+}
+
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ece9e6, #ffffff);
-    font-family: Arial, sans-serif;
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
 
-.todo-card {
-    width: 100%;
-    max-width: 400px;
-    background: #fff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
 }
 
-.input-row {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
+header h1 {
+  margin: 0;
+  color: var(--primary);
 }
 
-#nameTask {
-    flex: 1;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
 }
 
-#AddList {
-    padding: 10px 16px;
-    border: none;
-    background: #6c4cff;
-    color: white;
-    font-weight: bold;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
+.main-content {
+  display: flex;
+  height: calc(100vh - 80px);
 }
 
-#AddList:hover {
-    background: #5a3be0;
+.sidebar {
+  width: 260px; /* ثابت العرض */
+  min-width: 260px; /* مهم جداً عشان ما يصغرش */
+  max-width: 260px; /* optional لو عايزة تمنعي أي تمدد */
+  background: var(--bg-alt);
+  padding: 20px;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto; /* بدل overflow:hidden عشان محتوى طويل يقدر ينزل scroll */
 }
 
-#list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+#sections {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+.new-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.new-section input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.new-section button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+}
+
+.section-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%; /* يأخذ كامل العرض */
+  box-sizing: border-box; /* مهم عشان padding يدخل في العرض */
+  word-break: break-word; /* يخلي النص يكسر بدل ما يضغط على الأيقونات */
+}
+
+.section-item:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.section-delete {
+  color: var(--danger);
+  cursor: pointer;
+}
+
+.tasks-content {
+  flex: 1;
+  padding: 25px;
+}
+
+.new-task-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.new-task-row input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.new-task-row button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
 }
 
 .task {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: #f9f9f9;
-    transition: transform 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  background: var(--bg-alt);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
 }
 
-.task h3 {
-    margin: 0;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.task.done h3 {
-    text-decoration: line-through;
-    color: gray;
+.task.completed h3 {
+  text-decoration: line-through;
+  opacity: 0.6;
 }
 
 .delete-btn {
-    padding: 6px 10px;
-    border: none;
-    border-radius: 6px;
-    background: #ff4d4d;
-    color: white;
-    font-size: 12px;
-    cursor: pointer;
-    transition: 0.2s;
+  background: var(--danger);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
 }
 
-.delete-btn:hover {
-    background: #e04343;
+.completed-wrapper {
+  margin-top: 20px;
 }
 
-.task.enter {
-    animation: fadeIn 0.3s ease;
+.completed-header {
+  cursor: pointer;
+  font-weight: bold;
 }
 
-.task.removing {
-    animation: fadeOut 0.3s forwards;
+#completed-tasks {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s;
 }
 
-@keyframes fadeIn {
-    from {
-        transform: translateY(-10px);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
+#completed-tasks.open {
+  max-height: 300px;
 }
 
-@keyframes fadeOut {
-    to {
-        transform: translateX(20px);
-        opacity: 0;
-        height: 0;
-        margin: 0;
-        padding: 0;
-    }
+#toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #333;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: 0.3s;
 }
+
+#toast.show {
+  opacity: 1;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.task input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.edit-icon {
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.section-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-btn {
+  background: var(--primary);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: var(--primary-hover);
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.task-date {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-alt);
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: grab;
+}
+
+.task:active {
+  cursor: grabbing;
+}/*# sourceMappingURL=style.css.map */

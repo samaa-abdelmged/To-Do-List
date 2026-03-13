@@ -2,22 +2,77 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>To Do List</title>
+
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
     <link rel="stylesheet" href="style.css">
-    <title>To DO List</title>
+
 </head>
 
 <body>
 
-    <div class="todo-card">
-        <div class="input-row">
-            <input type="text" id="nameTask" placeholder="Insert a task">
-            <button type="button" id="AddList">Add</button>
+    <div class="container">
+
+        <header>
+            <h1>
+                <img src="images/favicon.png" alt="Icon"
+                    style="width:48px; height:48px; vertical-align:middle; margin-right:12px;">
+                Samaa To Do List
+            </h1>
+
+            <button id="toggleTheme" class="theme-btn">🌙</button>
+
+        </header>
+
+        <div class="main-content">
+
+            <aside class="sidebar">
+
+                <h2>Sections</h2>
+
+                <div class="new-section">
+
+                    <input type="text" id="sectionName" placeholder="New Section" maxlength="100">
+
+                    <button id="addSectionBtn">Add</button>
+
+                </div>
+
+                <div id="sections"></div>
+
+            </aside>
+
+            <section class="tasks-content">
+
+                <h2 id="currentSectionTitle">Select Section</h2>
+
+                <div id="tasks"></div>
+
+                <div class="completed-wrapper">
+
+                    <div id="completedHeader" class="completed-header">
+                        Completed Tasks ▼
+                    </div>
+
+                    <div id="completed-tasks"></div>
+
+                </div>
+
+            </section>
+
         </div>
-        <div id="list"></div>
+
     </div>
+
+    <div id="toast"></div>
+
     <script src="script.js"></script>
+
 </body>
 
 </html>
