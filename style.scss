@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 :root {
   --primary: #6c4cff;
   --primary-hover: #5a3be0;
@@ -24,16 +28,23 @@ body {
   color: var(--text);
 }
 
+/* ================= HEADER ================= */
+
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 20px;
+  flex-wrap: wrap;
 }
 
 header h1 {
   margin: 0;
   color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .theme-btn {
@@ -46,14 +57,30 @@ header h1 {
   cursor: pointer;
 }
 
+/* ================= LAYOUT ================= */
+
+.container {
+  width: 100%;
+  max-width: 1800px;
+  margin: auto;
+}
+
 .main-content {
   display: flex;
-  height: calc(100vh - 80px);
+  min-height: calc(100vh - 80px);
+  overflow: hidden;
+  gap: 20px;
 }
+
+/* ================= SIDEBAR ================= */
+
 .sidebar {
-  width: 260px;
+  /* الحل الحقيقي للمشكلة */
+  width: clamp(260px, 22vw, 340px);
+
   min-width: 260px;
-  max-width: 260px;
+  max-width: 340px;
+
   background: var(--bg-alt);
   padding: 20px;
   border-right: 1px solid rgba(0, 0, 0, 0.1);
@@ -63,33 +90,41 @@ header h1 {
   height: 100%;
   overflow-y: auto;
 }
+
 #sections {
   flex: 1;
   overflow-y: auto;
   margin-top: 10px;
 }
 
+/* ================= NEW SECTION ================= */
+
 .new-section {
   display: flex;
   gap: 10px;
   margin-bottom: 15px;
+  width: 100%;
 }
 
 .new-section input {
   flex: 1;
+  min-width: 0;
   padding: 10px;
   border-radius: 8px;
   border: 1px solid #ccc;
 }
 
 .new-section button {
-  padding: 10px;
+  padding: 10px 14px;
   border: none;
   border-radius: 8px;
   background: var(--primary);
   color: white;
   cursor: pointer;
+  white-space: nowrap;
 }
+
+/* ================= SECTION ITEM ================= */
 
 .section-item {
   display: flex;
@@ -99,7 +134,6 @@ header h1 {
   border-radius: 8px;
   cursor: pointer;
   width: 100%;
-  box-sizing: border-box;
   word-break: break-word;
 }
 
@@ -113,10 +147,25 @@ header h1 {
   cursor: pointer;
 }
 
+.section-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.edit-icon {
+  cursor: pointer;
+}
+
+/* ================= TASK AREA ================= */
+
 .tasks-content {
   flex: 1;
   padding: 25px;
+  overflow-y: auto;
 }
+
+/* ================= ADD TASK ================= */
 
 .new-task-row {
   display: flex;
@@ -126,6 +175,7 @@ header h1 {
 
 .new-task-row input {
   flex: 1;
+  min-width: 0;
   padding: 10px;
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -138,22 +188,72 @@ header h1 {
   background: var(--primary);
   color: white;
   cursor: pointer;
+  white-space: nowrap;
 }
+
+/* ================= TASK ================= */
 
 .task {
   display: flex;
   align-items: center;
-  gap: 10px;
   justify-content: space-between;
   background: var(--bg-alt);
   padding: 12px;
   border-radius: 8px;
   margin-bottom: 10px;
+  cursor: grab;
+  gap: 10px;
+}
+
+.task:active {
+  cursor: grabbing;
 }
 
 .task.completed h3 {
   text-decoration: line-through;
   opacity: 0.6;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.task h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.task-date {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn {
+  background: var(--primary);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: var(--primary-hover);
 }
 
 .delete-btn {
@@ -164,6 +264,8 @@ header h1 {
   color: white;
   cursor: pointer;
 }
+
+/* ================= COMPLETED ================= */
 
 .completed-wrapper {
   margin-top: 20px;
@@ -184,6 +286,8 @@ header h1 {
   max-height: 300px;
 }
 
+/* ================= TOAST ================= */
+
 #toast {
   position: fixed;
   bottom: 30px;
@@ -200,74 +304,92 @@ header h1 {
   opacity: 1;
 }
 
-.task-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+  }
+
+  .tasks-content {
+    padding: 20px;
+  }
 }
 
-.task h3 {
-  margin: 0;
-  font-size: 16px;
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  header {
+    gap: 10px;
+  }
 }
 
-.task input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  cursor: pointer;
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+  header {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+
+  header img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .new-section {
+    flex-direction: column;
+  }
+
+  .new-section button {
+    width: 100%;
+  }
+
+  .new-task-row {
+    flex-direction: column;
+  }
+
+  .new-task-row button {
+    width: 100%;
+  }
+
+  .task {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
 
-.edit-icon {
-  cursor: pointer;
-  margin-left: 5px;
-}
+/* ================= ULTRA WIDE ================= */
 
-.section-actions {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+@media (min-width: 1800px) {
+  .container {
+    max-width: 2200px;
+  }
 
-.edit-btn {
-  background: var(--primary);
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
-  color: white;
-  cursor: pointer;
-}
-
-.edit-btn:hover {
-  background: var(--primary-hover);
-}
-
-.task-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.task-date {
-  font-size: 12px;
-  opacity: 0.7;
-}
-
-.task-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.task {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--bg-alt);
-  padding: 12px;
-  border-radius: 8px;
-  margin-bottom: 10px;
-  cursor: grab;
-}
-
-.task:active {
-  cursor: grabbing;
+  .tasks-content {
+    padding: 40px;
+  }
 }
