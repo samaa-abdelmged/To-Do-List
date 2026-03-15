@@ -1,0 +1,34 @@
+name: CI/CD for HTML/CSS
+
+on:
+  push:
+    branches: [ "main", "feature/*" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Validate HTML
+      run: |
+        echo "Checking HTML syntax..."
+        for file in $(find . -name "*.html"); do
+          tidy -e $file || exit 1
+        done
+
+    - name: Validate CSS
+      run: |
+        echo "Checking CSS syntax..."
+        npm install -g stylelint
+        stylelint "**/*.css" || exit 1
+
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./
